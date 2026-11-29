@@ -247,7 +247,7 @@ def make_figures(runs: dict[str, dict[str, Any]], evals: dict[str, dict[str, Any
             ax.plot([r["step"] for r in recs], [r["reverse_kl_mean"] for r in recs], color=color, linewidth=2, label=label)
         ax.set_xlabel("step")
         ax.set_ylabel("reverse KL")
-        ax.set_title("on-policy 的前提：刷新间隔变大，KL 更抖", fontsize=13, loc="left", fontweight="bold")
+        ax.set_title("refresh=8 与 refresh=1：15 步内 KL 曲线几乎重合", fontsize=13, loc="left", fontweight="bold")
         ax.legend(frameon=False)
         style(ax)
         fig.tight_layout()

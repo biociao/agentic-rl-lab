@@ -43,6 +43,6 @@
 | Task02 | GRPO：在 GSM8K 上走通采样、奖励与更新，再比较三种损失的训练行为 | [02 章](./02-grpo.md) | ✅ 已读（含三组实测） |
 | Task03 | Vision GRPO：图文 prompt 拼装、组内 rollout、boxed 规则奖励与 +16pp 拆账 | [03 章](./03-vision-grpo.md) | ✅ 已读（含本地验证） |
 | Task04 | General OPD：学生采样、老师打分与 reverse KL 最小闭环 | [05 章](./05-general-opd.md) | ✅ 已读（含十步实测） |
-| Task05 | General OPD 训练实战与对比分析：评测闭环、β / staleness / teacher 三组对照 | [05b 章](./05b-general-opd-training.md) | 🚧 撰写中（实验回填） |
+| Task05 | General OPD 训练实战与对比分析：评测闭环、β / staleness / teacher 三组对照 | [05b 章](./05b-general-opd-training.md) | ✅ 已完成（含 30 步对照） |
 | Task06 | 学习复盘与总结 / Search-R1 拓展（选修） | [阶段复盘](./review-01.md) · [11 章](./11-search-r1.md) | ✅ 复盘 + ✅ 选读 |
 
