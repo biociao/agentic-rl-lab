@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="540" viewBox="0 0 840 540" role="img" aria-labelledby="title desc">
+  <title id="title">四次实验，同一套训练骨架</title>
+  <desc id="desc">采样、打分、优势、Datum、更新五个阶段在所有实验中相同；GRPO、OPD、Search-R1 只在打分器和 mask 落点上不同。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17334a; }
+    .title { font-size: 24px; font-weight: 700; }
+    .sub { font-size: 14px; fill: #486174; }
+    .head { font-size: 14px; font-weight: 700; }
+    .label { font-size: 12.5px; fill: #486174; }
+    .tiny { font-size: 11.5px; fill: #6b7f90; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+  </style>
+  <rect x="1" y="1" width="838" height="538" rx="16" fill="#fff" stroke="#d8e3ed" stroke-width="2"/>
+  <rect x="24" y="22" width="5" height="31" rx="2" fill="#087e8b"/>
+  <text x="43" y="46" class="title">四次实验，同一套训练骨架</text>
+  <text x="43" y="68" class="sub">变的只有两处：谁给分，以及哪些 token 参与 loss。</text>
+
+  <!-- five stages -->
+  <g>
+    <rect x="30" y="92" width="138" height="76" rx="10" fill="#eef3f9" stroke="#2265a5" stroke-width="1.5"/>
+    <text x="46" y="116" class="head">① 采样</text>
+    <text x="46" y="137" class="label">当前策略出轨迹</text>
+    <text x="46" y="155" class="tiny">保存 old logprob</text>
+
+    <rect x="196" y="92" width="138" height="76" rx="10" fill="#fff5e3" stroke="#99600c" stroke-width="1.5"/>
+    <text x="212" y="116" class="head">② 打分</text>
+    <text x="212" y="137" class="label">规则 / teacher /</text>
+    <text x="212" y="155" class="label">最终答案</text>
+
+    <rect x="362" y="92" width="138" height="76" rx="10" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.5"/>
+    <text x="378" y="116" class="head">③ 优势</text>
+    <text x="378" y="137" class="label">减去基线</text>
+    <text x="378" y="155" class="tiny">A = r − baseline</text>
+
+    <rect x="528" y="92" width="138" height="76" rx="10" fill="#f4effa" stroke="#7550a5" stroke-width="1.5"/>
+    <text x="544" y="116" class="head">④ Datum</text>
+    <text x="544" y="137" class="label">input / target / A</text>
+    <text x="544" y="155" class="tiny">四个数组等长</text>
+
+    <rect x="694" y="92" width="116" height="76" rx="10" fill="#eef3f9" stroke="#2265a5" stroke-width="1.5"/>
+    <text x="710" y="116" class="head">⑤ 更新</text>
+    <text x="710" y="137" class="label">前向 + 反向</text>
+    <text x="710" y="155" class="tiny">optim_step</text>
+  </g>
+
+  <g stroke="#5b7386" stroke-width="1.8" fill="none">
+    <path d="M168 130H190"/><path d="M184 124l7 6-7 6z" fill="#5b7386"/>
+    <path d="M334 130H356"/><path d="M350 124l7 6-7 6z" fill="#5b7386"/>
+    <path d="M500 130H522"/><path d="M516 124l7 6-7 6z" fill="#5b7386"/>
+    <path d="M666 130H688"/><path d="M682 124l7 6-7 6z" fill="#5b7386"/>
+  </g>
+
+  <text x="30" y="194" class="tiny">下面三行只换 ② 和 ④；①③⑤ 和 Datum 的右移规则不变。</text>
+
+  <!-- variants -->
+  <g>
+    <rect x="30" y="210" width="780" height="76" rx="10" fill="#f7fafd" stroke="#c9d7e4"/>
+    <rect x="30" y="210" width="92" height="76" rx="10" fill="#eef3f9"/>
+    <text x="44" y="238" class="head">GRPO</text>
+    <text x="44" y="258" class="tiny">02 / 03</text>
+    <text x="44" y="276" class="tiny">同题多条</text>
+    <text x="138" y="234" class="label">② 规则 0/1；Vision 只认最后一个 boxed</text>
+    <text x="138" y="256" class="label">③ 组内平均分（全对/全错时 A=0）</text>
+    <text x="138" y="278" class="label">④ prompt 与图像 token 填 0，completion token 复制 A</text>
+  </g>
+
+  <g>
+    <rect x="30" y="298" width="780" height="76" rx="10" fill="#f7fafd" stroke="#c9d7e4"/>
+    <rect x="30" y="298" width="92" height="76" rx="10" fill="#fdf4e6"/>
+    <text x="44" y="326" class="head">OPD</text>
+    <text x="44" y="346" class="tiny">05</text>
+    <text x="44" y="364" class="tiny">学生采样</text>
+    <text x="138" y="322" class="label">② teacher 对同一条轨迹逐 token 算 logprob</text>
+    <text x="138" y="344" class="label">③ 没有组内基线；基线就是 teacher 自己</text>
+    <text x="138" y="366" class="label">④ prompt 填 0，completion 填 −β·(s − t)</text>
+  </g>
+
+  <g>
+    <rect x="30" y="386" width="780" height="76" rx="10" fill="#f7fafd" stroke="#c9d7e4"/>
+    <rect x="30" y="386" width="92" height="76" rx="10" fill="#e9f7f8"/>
+    <text x="44" y="414" class="head">Search-R1</text>
+    <text x="44" y="434" class="tiny">11</text>
+    <text x="44" y="452" class="tiny">多轮搜索</text>
+    <text x="138" y="410" class="label">② 只看最终答案：1 / 0 / −0.1</text>
+    <text x="138" y="432" class="label">③ 组内平均 reward；全 0 或全 −0.1 时无梯度</text>
+    <text x="138" y="454" class="label">④ system / user / tool observation 填 0，assistant 动作复制 A</text>
+  </g>
+
+  <rect x="30" y="476" width="780" height="48" rx="8" fill="#eef7f7"/>
+  <text x="46" y="496" class="label">三个不变量：轨迹来自当前策略；old logprob 来自采样时；A=0 的组不产生梯度，rollout 照付。</text>
+  <text x="46" y="514" class="tiny">所以“跑通”与“学到”是两件事：先看 mask 和退化组，再看 reward 曲线。</text>
+</svg>

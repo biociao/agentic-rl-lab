@@ -56,6 +56,10 @@ export default defineConfig({
           items: [{ text: '学习路线与进度', link: '/notes/' }],
         },
         {
+          text: '阶段复盘',
+          items: [{ text: 'Task06 学习复盘', link: '/notes/review-01' }],
+        },
+        {
           text: '实验（按阅读顺序）',
           collapsed: false,
           items: [
@@ -70,7 +74,7 @@ export default defineConfig({
             { text: '08 GSPO', link: `${UPSTREAM_SITE}/experiments/gspo/` },
             { text: '09 OPSD', link: `${UPSTREAM_SITE}/experiments/opsd/` },
             { text: '10 AgentOPSD', link: `${UPSTREAM_SITE}/experiments/agentopsd/` },
-            { text: '11 Search-R1', link: `${UPSTREAM_SITE}/experiments/search-r1/` },
+            { text: '11 Search-R1', link: '/notes/11-search-r1' },
             { text: '12 ReTool', link: `${UPSTREAM_SITE}/experiments/retool/` },
             { text: '13 ALFWorld', link: `${UPSTREAM_SITE}/experiments/alfworld/` },
             { text: '14 TEMPO', link: `${UPSTREAM_SITE}/experiments/tempo/` },

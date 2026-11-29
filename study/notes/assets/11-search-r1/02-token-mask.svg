@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" role="img" aria-labelledby="title desc">
+  <title id="title">搜索结果留在上下文，但不进入 loss</title>
+  <desc id="desc">一条两轮轨迹的四类 token：system 和 user、assistant 的搜索动作、tool observation、assistant 的最终回答。target 仍然包含 observation token，但 advantage 在 observation 区间为 0，只有 assistant 动作拿到轨迹级 advantage。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17334a; }
+    .title { font-size: 23px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #486174; }
+    .head { font-size: 13px; font-weight: 700; }
+    .label { font-size: 12px; fill: #486174; }
+    .tiny { font-size: 11px; fill: #6b7f90; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; }
+  </style>
+  <rect x="1" y="1" width="838" height="428" rx="16" fill="#fff" stroke="#d8e3ed" stroke-width="2"/>
+  <rect x="24" y="20" width="5" height="31" rx="2" fill="#087e8b"/>
+<text x="43" y="44" class="title" text-anchor="start">搜索结果留在上下文，但不进入 loss</text><text x="43" y="66" class="sub" text-anchor="start">一条两轮轨迹的四类 token；observation 的 target 保留，advantage 为 0。</text>
+<rect x="110" y="86" width="144" height="250" rx="8" fill="#eef3f9" opacity="0.45"/>
+<text x="182.0" y="102" class="tiny" text-anchor="middle">system + user</text>
+<rect x="260" y="86" width="94" height="250" rx="8" fill="#eef3f9" opacity="0.45"/>
+<text x="307.0" y="102" class="tiny" text-anchor="middle">assistant: search</text>
+<rect x="360" y="86" width="194" height="250" rx="8" fill="#fdf4e6" opacity="0.45"/>
+<text x="457.0" y="102" class="tiny" text-anchor="middle">tool observation</text>
+<rect x="560" y="86" width="144" height="250" rx="8" fill="#eef3f9" opacity="0.45"/>
+<text x="632.0" y="102" class="tiny" text-anchor="middle">assistant: Answer</text>
+<text x="40" y="132" class="head" text-anchor="start">full_tokens</text>
+<rect x="110" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="132.0" y="134" class="mono" text-anchor="middle">1</text>
+<rect x="160" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="182.0" y="134" class="mono" text-anchor="middle">2</text>
+<rect x="210" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="232.0" y="134" class="mono" text-anchor="middle">3</text>
+<rect x="260" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="282.0" y="134" class="mono" text-anchor="middle">10</text>
+<rect x="310" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="332.0" y="134" class="mono" text-anchor="middle">11</text>
+<rect x="360" y="112" width="44" height="34" rx="5" fill="#fdf4e6" stroke="#d08c2a" stroke-width="1.2"/><text x="382.0" y="134" class="mono" text-anchor="middle">4</text>
+<rect x="410" y="112" width="44" height="34" rx="5" fill="#fdf4e6" stroke="#d08c2a" stroke-width="1.2"/><text x="432.0" y="134" class="mono" text-anchor="middle">5</text>
+<rect x="460" y="112" width="44" height="34" rx="5" fill="#fdf4e6" stroke="#d08c2a" stroke-width="1.2"/><text x="482.0" y="134" class="mono" text-anchor="middle">6</text>
+<rect x="510" y="112" width="44" height="34" rx="5" fill="#fdf4e6" stroke="#d08c2a" stroke-width="1.2"/><text x="532.0" y="134" class="mono" text-anchor="middle">7</text>
+<rect x="560" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="582.0" y="134" class="mono" text-anchor="middle">20</text>
+<rect x="610" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="632.0" y="134" class="mono" text-anchor="middle">21</text>
+<rect x="660" y="112" width="44" height="34" rx="5" fill="#eef3f9" stroke="#2265a5" stroke-width="1.2"/><text x="682.0" y="134" class="mono" text-anchor="middle">22</text>
+<text x="40" y="190" class="head" text-anchor="start">target</text>
+<text x="40" y="205" class="tiny" text-anchor="start">右移一位</text>
+<rect x="110" y="170" width="44" height="34" rx="5" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2" stroke-dasharray="4 3"/><text x="132.0" y="192" class="mono" text-anchor="middle">1</text>
+<path d="M112 174l40 26" stroke="#b9c9d6" stroke-width="1.2"/>
+<text x="130" y="222" class="tiny" text-anchor="middle">只做上下文</text>
+<rect x="160" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#c9d7e4" stroke-width="1.2"/><text x="182.0" y="192" class="mono" text-anchor="middle">2</text>
+<rect x="210" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#c9d7e4" stroke-width="1.2"/><text x="232.0" y="192" class="mono" text-anchor="middle">3</text>
+<rect x="260" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#c9d7e4" stroke-width="1.2"/><text x="282.0" y="192" class="mono" text-anchor="middle">10</text>
+<rect x="310" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#c9d7e4" stroke-width="1.2"/><text x="332.0" y="192" class="mono" text-anchor="middle">11</text>
+<rect x="360" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="382.0" y="192" class="mono" text-anchor="middle">4</text>
+<rect x="410" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="432.0" y="192" class="mono" text-anchor="middle">5</text>
+<rect x="460" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="482.0" y="192" class="mono" text-anchor="middle">6</text>
+<rect x="510" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="532.0" y="192" class="mono" text-anchor="middle">7</text>
+<rect x="560" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#2265a5" stroke-width="1.2"/><text x="582.0" y="192" class="mono" text-anchor="middle">20</text>
+<rect x="610" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#2265a5" stroke-width="1.2"/><text x="632.0" y="192" class="mono" text-anchor="middle">21</text>
+<rect x="660" y="170" width="44" height="34" rx="5" fill="#fff" stroke="#2265a5" stroke-width="1.2"/><text x="682.0" y="192" class="mono" text-anchor="middle">22</text>
+<text x="40" y="248" class="head" text-anchor="start">old_logprob</text>
+<rect x="160" y="228" width="44" height="34" rx="5" fill="#f7fafd" stroke="#e3eaf2" stroke-width="1.2"/><text x="182.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="210" y="228" width="44" height="34" rx="5" fill="#f7fafd" stroke="#e3eaf2" stroke-width="1.2"/><text x="232.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="260" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#b8d1ea" stroke-width="1.2"/><text x="282.0" y="250" class="mono" text-anchor="middle">-0.1</text>
+<rect x="310" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#b8d1ea" stroke-width="1.2"/><text x="332.0" y="250" class="mono" text-anchor="middle">-0.2</text>
+<rect x="360" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/><text x="382.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="410" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/><text x="432.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="460" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/><text x="482.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="510" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/><text x="532.0" y="250" class="mono" text-anchor="middle">0.0</text>
+<rect x="560" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#b8d1ea" stroke-width="1.2"/><text x="582.0" y="250" class="mono" text-anchor="middle">-0.3</text>
+<rect x="610" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#b8d1ea" stroke-width="1.2"/><text x="632.0" y="250" class="mono" text-anchor="middle">-0.4</text>
+<rect x="660" y="228" width="44" height="34" rx="5" fill="#fff" stroke="#b8d1ea" stroke-width="1.2"/><text x="682.0" y="250" class="mono" text-anchor="middle">-0.5</text>
+<text x="40" y="306" class="head" text-anchor="start">advantage</text>
+<rect x="160" y="286" width="44" height="34" rx="5" fill="#f7fafd" stroke="#e3eaf2" stroke-width="1.2"/><text x="182.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="210" y="286" width="44" height="34" rx="5" fill="#f7fafd" stroke="#e3eaf2" stroke-width="1.2"/><text x="232.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="260" y="286" width="44" height="34" rx="5" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.2"/><text x="282.0" y="308" class="mono" text-anchor="middle">+0.50</text>
+<rect x="310" y="286" width="44" height="34" rx="5" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.2"/><text x="332.0" y="308" class="mono" text-anchor="middle">+0.50</text>
+<rect x="360" y="286" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="382.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="410" y="286" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="432.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="460" y="286" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="482.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="510" y="286" width="44" height="34" rx="5" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/><text x="532.0" y="308" class="mono" text-anchor="middle">+0.00</text>
+<rect x="560" y="286" width="44" height="34" rx="5" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.2"/><text x="582.0" y="308" class="mono" text-anchor="middle">+0.50</text>
+<rect x="610" y="286" width="44" height="34" rx="5" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.2"/><text x="632.0" y="308" class="mono" text-anchor="middle">+0.50</text>
+<rect x="660" y="286" width="44" height="34" rx="5" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.2"/><text x="682.0" y="308" class="mono" text-anchor="middle">+0.50</text>
+<path d="M160 108V326" stroke="#d08c2a" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="166" y="348" class="tiny" text-anchor="start">prompt 末位预测第一个 assistant token</text>
+<text x="720" y="132" class="tiny" text-anchor="start">12 个 token</text>
+<text x="720" y="190" class="tiny" text-anchor="start">11 个 target</text>
+<text x="720" y="248" class="tiny" text-anchor="start">obs 位置填 0</text>
+<text x="720" y="306" class="tiny" text-anchor="start">obs 位置填 0</text>
+<rect x="40" y="366" width="10" height="10" rx="2" fill="#e9f7f8" stroke="#087e8b"/>
+<text x="56" y="375" class="tiny" text-anchor="start">assistant 动作：A = +0.50</text>
+<rect x="220" y="366" width="10" height="10" rx="2" fill="#fff" stroke="#d08c2a"/>
+<text x="236" y="375" class="tiny" text-anchor="start">observation：target 保留，但 A = 0</text>
+<text x="40" y="400" class="label" text-anchor="start">observation 是环境状态，不是模型动作；它影响后面的决策，却不产生 policy loss。</text>
+</svg>

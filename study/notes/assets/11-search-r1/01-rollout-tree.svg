@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="580" viewBox="0 0 880 580" role="img" aria-labelledby="title desc">
+  <title id="title">group rollout 是一棵树：共享根，搜索后分叉</title>
+  <desc id="desc">同一道题的第一轮 8 条轨迹共享 prompt，用一个 num_samples=8 的请求采样；搜索后 query 和 observation 不同，下一轮 prompt 不同，只能每条轨迹各发一个 num_samples=1 的请求；最后按同题组均值计算 advantage。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17334a; }
+    .title { font-size: 23px; font-weight: 700; }
+    .sub { font-size: 13.5px; fill: #486174; }
+    .head { font-size: 13.5px; font-weight: 700; }
+    .label { font-size: 12px; fill: #486174; }
+    .tiny { font-size: 11px; fill: #6b7f90; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; }
+  </style>
+  <rect x="1" y="1" width="878" height="578" rx="16" fill="#fff" stroke="#d8e3ed" stroke-width="2"/>
+  <rect x="24" y="20" width="5" height="31" rx="2" fill="#087e8b"/>
+<text x="43" y="44" class="title" text-anchor="start">group rollout 是一棵树：共享根，搜索后分叉</text><text x="43" y="66" class="sub" text-anchor="start">第一轮 1 个请求 × 8 samples；搜索之后，每条轨迹 1 个请求 × 1 sample。</text>
+<rect x="28" y="214" width="150" height="88" rx="10" fill="#eef3f9" stroke="#2265a5" stroke-width="1.6"/>
+<text x="44" y="240" class="head" text-anchor="start">同一个根 prompt</text>
+<text x="44" y="262" class="label" text-anchor="start">system + question</text>
+<text x="44" y="282" class="tiny" text-anchor="start">8 条轨迹从这里出发</text>
+<rect x="214" y="214" width="150" height="88" rx="10" fill="#e9f7f8" stroke="#087e8b" stroke-width="1.6"/>
+<text x="230" y="240" class="head" text-anchor="start">第 1 轮 assistant</text>
+<text x="230" y="262" class="label" text-anchor="start">8 个搜索动作</text>
+<text x="230" y="282" class="tiny" text-anchor="start">num_samples = 8</text>
+<path d="M178 258H208" stroke="#5b7386" stroke-width="1.8" fill="none"/>
+<path d="M202 252l7 6-7 6z" fill="#5b7386"/>
+<path d="M364 258C392 258 392 100 414 100" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 154 414 154" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 208 414 208" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 262 414 262" stroke="#d08c2a" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 316 414 316" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 370 414 370" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 424 414 424" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<path d="M364 258C392 258 392 478 414 478" stroke="#b9c9d6" stroke-width="1.2" fill="none"/>
+<rect x="406" y="238" width="382" height="48" rx="9" fill="#fff8ea" stroke="#d08c2a" stroke-width="1.4"/>
+<rect x="414" y="84" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="104" class="mono" text-anchor="middle">q0</text>
+<path d="M470 100H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 96l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="84" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="104" class="tiny" text-anchor="middle">search</text>
+<path d="M558 100H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 96l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="84" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="104" class="tiny" text-anchor="middle">obs0</text>
+<path d="M652 100H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 96l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="84" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="104" class="tiny" text-anchor="middle">prompt 1</text>
+<text x="800" y="96" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="111" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="138" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="158" class="mono" text-anchor="middle">q1</text>
+<path d="M470 154H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 150l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="138" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="158" class="tiny" text-anchor="middle">search</text>
+<path d="M558 154H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 150l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="138" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="158" class="tiny" text-anchor="middle">obs1</text>
+<path d="M652 154H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 150l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="138" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="158" class="tiny" text-anchor="middle">prompt 2</text>
+<text x="800" y="150" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="165" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="192" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="212" class="mono" text-anchor="middle">q2</text>
+<path d="M470 208H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 204l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="192" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="212" class="tiny" text-anchor="middle">search</text>
+<path d="M558 208H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 204l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="192" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="212" class="tiny" text-anchor="middle">obs2</text>
+<path d="M652 208H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 204l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="192" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="212" class="tiny" text-anchor="middle">prompt 3</text>
+<text x="800" y="204" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="219" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="246" width="54" height="32" rx="15" fill="#fff" stroke="#d08c2a" stroke-width="1.2"/>
+<text x="441" y="266" class="mono" text-anchor="middle">q3</text>
+<path d="M470 262H486" stroke="#d08c2a" stroke-width="1.2"/><path d="M480 258l6 4-6 4z" fill="#d08c2a"/>
+<rect x="490" y="246" width="66" height="32" rx="6" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/>
+<text x="523" y="266" class="tiny" text-anchor="middle">search</text>
+<path d="M558 262H568" stroke="#d08c2a" stroke-width="1.2"/><path d="M562 258l6 4-6 4z" fill="#d08c2a"/>
+<rect x="572" y="246" width="78" height="32" rx="6" fill="#fff" stroke="#e1c38f" stroke-width="1.2"/>
+<text x="611" y="266" class="tiny" text-anchor="middle">obs3</text>
+<path d="M652 262H662" stroke="#d08c2a" stroke-width="1.2"/><path d="M656 258l6 4-6 4z" fill="#d08c2a"/>
+<rect x="666" y="246" width="82" height="32" rx="6" fill="#fdeccb" stroke="#d08c2a" stroke-width="1.2"/>
+<text x="707" y="266" class="tiny" text-anchor="middle">prompt 4</text>
+<text x="800" y="258" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="273" class="tiny" text-anchor="start">r = 1.0</text>
+<rect x="414" y="300" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="320" class="mono" text-anchor="middle">q4</text>
+<path d="M470 316H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 312l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="300" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="320" class="tiny" text-anchor="middle">search</text>
+<path d="M558 316H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 312l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="300" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="320" class="tiny" text-anchor="middle">obs4</text>
+<path d="M652 316H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 312l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="300" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="320" class="tiny" text-anchor="middle">prompt 5</text>
+<text x="800" y="312" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="327" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="354" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="374" class="mono" text-anchor="middle">q5</text>
+<path d="M470 370H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 366l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="354" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="374" class="tiny" text-anchor="middle">search</text>
+<path d="M558 370H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 366l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="354" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="374" class="tiny" text-anchor="middle">obs5</text>
+<path d="M652 370H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 366l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="354" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="374" class="tiny" text-anchor="middle">prompt 6</text>
+<text x="800" y="366" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="381" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="408" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="428" class="mono" text-anchor="middle">q6</text>
+<path d="M470 424H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 420l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="408" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="428" class="tiny" text-anchor="middle">search</text>
+<path d="M558 424H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 420l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="408" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="428" class="tiny" text-anchor="middle">obs6</text>
+<path d="M652 424H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 420l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="408" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="428" class="tiny" text-anchor="middle">prompt 7</text>
+<text x="800" y="420" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="435" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="414" y="462" width="54" height="32" rx="15" fill="#fff" stroke="#8aa5b8" stroke-width="1.2"/>
+<text x="441" y="482" class="mono" text-anchor="middle">q7</text>
+<path d="M470 478H486" stroke="#8aa5b8" stroke-width="1.2"/><path d="M480 474l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="490" y="462" width="66" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="523" y="482" class="tiny" text-anchor="middle">search</text>
+<path d="M558 478H568" stroke="#8aa5b8" stroke-width="1.2"/><path d="M562 474l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="572" y="462" width="78" height="32" rx="6" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="611" y="482" class="tiny" text-anchor="middle">obs7</text>
+<path d="M652 478H662" stroke="#8aa5b8" stroke-width="1.2"/><path d="M656 474l6 4-6 4z" fill="#8aa5b8"/>
+<rect x="666" y="462" width="82" height="32" rx="6" fill="#fff5e3" stroke="#d9b477" stroke-width="1.2"/>
+<text x="707" y="482" class="tiny" text-anchor="middle">prompt 8</text>
+<text x="800" y="474" class="tiny" text-anchor="start">1 sample</text>
+<text x="800" y="489" class="tiny" text-anchor="start">r = 0.0</text>
+<rect x="28" y="322" width="336" height="76" rx="10" fill="#f7fafd" stroke="#c9d7e4" stroke-width="1.2"/>
+<text x="44" y="346" class="head" text-anchor="start">组只用于算 advantage</text>
+<text x="44" y="368" class="label" text-anchor="start">8 条轨迹的 reward 减组均值 0.125</text>
+<text x="44" y="388" class="tiny" text-anchor="start">q3: +0.875；其余: −0.125</text>
+<rect x="28" y="416" width="336" height="100" rx="10" fill="#eef7f7" stroke="#9bc9cc" stroke-width="1.2"/>
+<text x="44" y="440" class="head" text-anchor="start">为什么不能一直共享 prompt</text>
+<text x="44" y="462" class="label" text-anchor="start">query_i 不同 → observation_i 不同</text>
+<text x="44" y="482" class="label" text-anchor="start">→ 下一轮 prompt_i 不同</text>
+<text x="44" y="502" class="tiny" text-anchor="start">所以第二轮起必须 num_samples=1</text>
+<rect x="28" y="534" width="824" height="24" rx="6" fill="#f2f6fa" stroke="#f2f6fa" stroke-width="1.2"/>
+<text x="42" y="550" class="tiny" text-anchor="start">第一轮可以合并成 1 个请求，是因为 8 条轨迹共享同一个根；搜索之后它们已经是 8 个不同的上下文。</text>
+</svg>
