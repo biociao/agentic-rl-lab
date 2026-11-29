@@ -2,7 +2,7 @@
 
 > **Datawhale 组队学习 Task03** · 2026-11-23 ~ 11-25  
 > **课程资料**：[Vision GRPO 原文](https://datawhalechina.github.io/agentic-rl-lab/experiments/vision-grpo/) · [快速启动 start.md](https://github.com/datawhalechina/agentic-rl-lab/blob/main/experiments/vision-grpo/start.md)  
-> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/03-vision-grpo.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/03-vision-grpo) · [博客镜像](http://biochao.cc/agentic-rl/03-vision-grpo/)
+> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/03-vision-grpo.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/03-vision-grpo) · [博客镜像](https://biochao.cc/agentic-rl/03-vision-grpo/)
 
 ## 一、这一章改了什么
 

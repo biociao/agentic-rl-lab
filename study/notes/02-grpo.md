@@ -2,7 +2,7 @@
 
 > **Datawhale 组队学习 Task02** · 2026-11-18 ~ 11-20
 > **课程资料**：[GRPO 原文](https://datawhalechina.github.io/agentic-rl-lab/experiments/grpo/) · [Loss Functions](https://datawhalechina.github.io/agentic-rl-lab/experiments/loss-functions/)
-> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/02-grpo.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/02-grpo) · [博客镜像](http://biochao.cc/agentic-rl/02-grpo/)
+> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/02-grpo.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/02-grpo) · [博客镜像](https://biochao.cc/agentic-rl/02-grpo/)
 
 ## 一、GRPO 想解决什么问题
 
