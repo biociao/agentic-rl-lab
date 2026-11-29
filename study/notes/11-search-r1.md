@@ -6,6 +6,8 @@
 
 > **这一章我没有跑真实训练。** DeepSeek Search 需要 API Key，PyTRIO 训练需要额度；我先把不花钱的部分做完——用**真实的** `rollout.py`、`reward.py`、`train.py` 驱动 toy 数据，验证多轮状态机、三档 reward、组内 advantage 和 observation mask。文中的 30 步 / 70 题数字来自教程的实测记录，用来讨论“结果怎么读”，不是我的训练结果。
 
+Search-R1 把检索从固定步骤变成轨迹中的动作：模型自己决定何时搜、搜什么、何时停。它最反直觉的地方是中间没有任何奖励，只有最终答案的 1/0/−0.1。
+
 一句话概括：
 
 > Search-R1 的核心不是“接一个搜索引擎”，而是三件事：**只奖励最终答案、同题多条轨迹算相对优势、tool observation 不进 loss**。

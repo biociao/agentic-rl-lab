@@ -4,7 +4,9 @@
 > **复盘范围**：[00 环境](./00-getting-started.md) · [02 GRPO](./02-grpo.md) · [03 Vision GRPO](./03-vision-grpo.md) · [05 General OPD](./05-general-opd.md) · 选读 [11 Search-R1](./11-search-r1.md)  
 > **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/review-01.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/review-01) · [博客镜像](https://biochao.cc/agentic-rl/review-01/)
 
-这两周我跑了三个任务的训练：GRPO 的三组损失对照、Vision GRPO 的十步、General OPD 的十步；Search-R1 是选读。一句话结论：
+这两周我跑了三个任务的训练：GRPO 的三组损失对照、Vision GRPO 的十步、General OPD 的十步；Search-R1 是选读，只做了本地验证。如果只看章节标题，它们是四个算法；把代码摊开之后，它们更像同一个循环换了四次零件。
+
+一句话结论：
 
 > 所有实验都在围绕同一件事：**用当前策略采样，拿一个比较器给样本排序，把排序变成 token 级梯度**。
 > 实验改变的只有两处——谁给分，以及哪些 token 参与 loss。
