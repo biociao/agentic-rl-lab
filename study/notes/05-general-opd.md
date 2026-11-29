@@ -2,7 +2,7 @@
 
 > **Datawhale 组队学习 Task04** · 2026-11-27 ~ 11-29  
 > **课程资料**：[General OPD 原文](https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/) · [compute_logprobs 文档](https://docs.pytrio.com/guide/advanced/compute_logprobs) · [PyTRIO 损失函数](https://docs.pytrio.com/guide/loss_fn)  
-> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/05-general-opd.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/05-general-opd) · [博客镜像](https://biochao.cc/agentic-rl/05-general-opd/)
+> **我的笔记**：[源码](https://github.com/biociao/agentic-rl-lab/blob/study/study/notes/05-general-opd.md) · [在线阅读](https://biociao.github.io/agentic-rl-lab/notes/05-general-opd) · [博客镜像](http://biochao.cc/agentic-rl/05-general-opd/)
 
 ## 一、这一章教了什么
 
