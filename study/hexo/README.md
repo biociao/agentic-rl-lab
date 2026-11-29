@@ -77,6 +77,10 @@ menu:
   `--dest` 应指向 `source/_posts/agentic-rl/`，图片目录按该结构定位，已有的其他图片不会被清空。
 - **Hexo 的 `layout: article`** 在现有 7 篇文章里出现过但没有对应模板文件，属无害的历史遗留；
   新生成的文章不带 `layout` 字段，走默认 post 模板。
+- **公式**：笔记里的 `$...$` / `$$...$$` 会被包进 `<div class="math">` / `<span class="math">`，
+  同步脚本同时给该篇加 `mathjax: true`。这样 Hexo 的 marked 不会把公式里的 `=` 当成 setext
+  标题、也不会把成对的 `_` 当成强调；博客端把 `_config.next.yml` 的 `math.mathjax.enable`
+  设为 `true` 即可按页加载 MathJax。
 - **同步是破坏性的**：`sync.mjs` 会先清空目标目录，所以目标目录必须是独占的
   `source/_posts/agentic-rl/`，不要指向 `source/_posts/` 根。
 

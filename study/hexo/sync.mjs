@@ -96,6 +96,23 @@ const rewriteImages = (body) => body.replace(
   },
 )
 
+/**
+ * 把数学公式包进 HTML 容器，避免 Hexo 的 marked 把公式里的 `=` 当成
+ * setext 标题、把成对的 `_` 当成强调。MathJax 仍会扫描这些节点。
+ * 代码块原样跳过，防止 shell/Python 里的 `$` 被误判。
+ */
+const escapeMathHtml = (tex) => tex
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+
+const protectMath = (body) => body.split(/(```[\s\S]*?```)/g).map((part, index) => {
+  if (index % 2 === 1) return part
+  return part
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => `<div class="math">\n$$\n${escapeMathHtml(tex.trim())}\n$$\n</div>`)
+    .replace(/\$([^$\n]+)\$/g, (_, tex) => `<span class="math">$${escapeMathHtml(tex)}$</span>`)
+}).join('')
+
 /** 去掉正文里的首个 H1（标题已进 frontmatter），避免页内重复 */
 const stripFirstH1 = (body) => body.replace(/^#\s+.+\n+/, '')
 
@@ -148,8 +165,10 @@ for (const file of files) {
   const date = gitDate(abs) || new Date().toISOString().slice(0, 19).replace('T', ' ')
 
   const tags = [...DEFAULT_TAGS, isIndex ? 'Roadmap' : 'Notes']
+  // 含公式的页面打开 NexT 的 per-page MathJax，避免博客里出现未渲染的 $$。
+  const hasMath = /\$\$[\s\S]+?\$\$|\$[^$\n]+\$/.test(body0)
 
-  const body = rewriteImages(rewriteLinks(stripFirstH1(body0))).trim() + '\n\n' + sourceNote(file)
+  const body = rewriteImages(rewriteLinks(protectMath(stripFirstH1(body0)))).trim() + '\n\n' + sourceNote(file)
 
   const fm = [
     '---',
@@ -162,6 +181,7 @@ for (const file of files) {
     'tags:',
     ...tags.map((t) => ` - ${t}`),
     `permalink: ${URL_ROOT}/${slug}/`,
+    ...(hasMath ? ['mathjax: true'] : []),
     '---',
     '',
   ].join('\n')
