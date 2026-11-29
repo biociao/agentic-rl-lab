@@ -264,3 +264,7 @@ experiments/general-opd/datasets/
 # Local agent instructions
 /AGENTS.md
 /AGENT.md
+
+# Task05 OPD 实验产物（可由脚本重新生成）
+study/scripts/general-opd/eval/
+study/scripts/general-opd/runs/

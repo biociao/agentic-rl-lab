@@ -69,6 +69,7 @@ export default defineConfig({
             { text: '03 Vision GRPO', link: '/notes/03-vision-grpo' },
             { text: '04 PyTrio-Jev', link: `${UPSTREAM_SITE}/experiments/pytrio-jev/` },
             { text: '05 General OPD', link: '/notes/05-general-opd' },
+            { text: '05b OPD 训练实战', link: '/notes/05b-general-opd-training' },
             { text: '06 Medical OPD', link: `${UPSTREAM_SITE}/experiments/medical-opd/` },
             { text: '07 DAPO', link: `${UPSTREAM_SITE}/experiments/dapo/` },
             { text: '08 GSPO', link: `${UPSTREAM_SITE}/experiments/gspo/` },
