@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392" role="img" aria-labelledby="title desc">
+  <title id="title">单个 token 的 r 可以为负，按学生分布取期望才是 KL</title>
+  <desc id="desc">四个 token 的 logprob 差分别为 +0.916、−0.511、−0.511、0；按学生分布采样十万次，均值为 +0.2288，接近精确 KL 0.2283，其中 45% 的采样 r 小于零。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17334a; }
+    .title { font-size: 24px; font-weight: 700; }
+    .head { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; fill: #486174; }
+    .tiny { font-size: 12px; fill: #6b7f90; }
+    .num { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+  </style>
+  <rect x="1" y="1" width="758" height="390" rx="16" fill="#fff" stroke="#d8e3ed" stroke-width="2"/>
+  <rect x="24" y="22" width="5" height="31" rx="2" fill="#087e8b"/>
+  <text x="43" y="46" class="title">单个 token 的 r 可以为负，期望才是 KL</text>
+
+  <!-- legend -->
+  <rect x="54" y="66" width="12" height="12" rx="2" fill="#c0504d"/>
+  <text x="72" y="77" class="tiny">r &gt; 0：学生更偏爱，A &lt; 0，压低</text>
+  <rect x="300" y="66" width="12" height="12" rx="2" fill="#087e8b"/>
+  <text x="318" y="77" class="tiny">r &lt; 0：老师更偏爱，A &gt; 0，抬高</text>
+
+  <!-- axis -->
+  <path d="M70 250H500" stroke="#8aa2b5" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="58" y="254" class="tiny" text-anchor="end">0</text>
+  <text x="58" y="136" class="tiny" text-anchor="end">+1</text>
+  <text x="58" y="316" class="tiny" text-anchor="end">−0.5</text>
+  <path d="M70 120V330" stroke="#d8e3ed" stroke-width="1.2"/>
+
+  <!-- bars: scale 120 px per unit, zero at 250 -->
+  <!-- A +0.916 -> top 140 -->
+  <rect x="104" y="140" width="56" height="110" rx="3" fill="#c0504d"/>
+  <text x="132" y="130" class="num" text-anchor="middle">+0.916</text>
+  <!-- B -0.511 -> bottom 311 -->
+  <rect x="184" y="250" width="56" height="61" rx="3" fill="#087e8b"/>
+  <text x="212" y="330" class="num" text-anchor="middle">−0.511</text>
+  <!-- C -0.511 -->
+  <rect x="264" y="250" width="56" height="61" rx="3" fill="#087e8b"/>
+  <text x="292" y="330" class="num" text-anchor="middle">−0.511</text>
+  <!-- D 0 -->
+  <rect x="344" y="246" width="56" height="4" rx="2" fill="#b8c7d4"/>
+  <text x="372" y="238" class="num" text-anchor="middle">0.000</text>
+
+  <text x="132" y="354" class="head" text-anchor="middle">A</text>
+  <text x="212" y="354" class="head" text-anchor="middle">B</text>
+  <text x="292" y="354" class="head" text-anchor="middle">C</text>
+  <text x="372" y="354" class="head" text-anchor="middle">D</text>
+  <g class="tiny" text-anchor="middle">
+    <text x="132" y="374">p=.50 q=.20</text>
+    <text x="212" y="374">p=.30 q=.50</text>
+    <text x="292" y="374">p=.15 q=.25</text>
+    <text x="372" y="374">p=.05 q=.05</text>
+  </g>
+
+  <!-- right panel -->
+  <rect x="516" y="100" width="216" height="232" rx="10" fill="#f7fafd" stroke="#d8e3ed"/>
+  <text x="534" y="126" class="head">按学生分布采样 10 万次</text>
+  <text x="534" y="156" class="label">r 的均值</text>
+  <text x="618" y="156" class="num">+0.2288</text>
+  <text x="534" y="180" class="label">精确 KL</text>
+  <text x="618" y="180" class="num">0.2283</text>
+  <path d="M534 194H714" stroke="#e3eaf2"/>
+  <text x="534" y="218" class="label">r &lt; 0 的采样占比</text>
+  <text x="534" y="240" class="num" fill="#087e8b">45.0%</text>
+  <text x="534" y="266" class="tiny">B、C 两个 token 的 r 都是负数，</text>
+  <text x="534" y="284" class="tiny">但它们只占学生概率的 45%。</text>
+  <text x="534" y="310" class="tiny" fill="#a8701f">A = −βr：符号相反，β 控制力度</text>
+</svg>

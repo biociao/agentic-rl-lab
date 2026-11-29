@@ -64,7 +64,7 @@ export default defineConfig({
             { text: '02 GRPO', link: '/notes/02-grpo' },
             { text: '03 Vision GRPO', link: '/notes/03-vision-grpo' },
             { text: '04 PyTrio-Jev', link: `${UPSTREAM_SITE}/experiments/pytrio-jev/` },
-            { text: '05 General OPD', link: `${UPSTREAM_SITE}/experiments/general-opd/` },
+            { text: '05 General OPD', link: '/notes/05-general-opd' },
             { text: '06 Medical OPD', link: `${UPSTREAM_SITE}/experiments/medical-opd/` },
             { text: '07 DAPO', link: `${UPSTREAM_SITE}/experiments/dapo/` },
             { text: '08 GSPO', link: `${UPSTREAM_SITE}/experiments/gspo/` },
@@ -96,7 +96,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: `https://github.com/${REPO}/edit/study/study/notes/:path`,
+      pattern: `https://github.com/${REPO}/edit/study/study/:path`,
       text: '在 GitHub 上编辑此页',
     },
 
